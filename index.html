@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Janta Optical Songadh — premium eyewear, sunglasses and watches with expert fitting and personal service.">
+  <title>JANTA OPTICAL | Premium Eyewear & Watches</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --ink: #171717;
+      --muted: #77736d;
+      --gold: #b99551;
+      --gold-dark: #86652f;
+      --gold-light: #e7d2a4;
+      --cream: #f8f6f1;
+      --white: #fff;
+      --line: #e9e4db;
+      --dark: #111214;
+      --green: #198754;
+      --shadow: 0 18px 50px rgba(28, 24, 18, .09);
+      --shadow-lg: 0 25px 70px rgba(20, 17, 12, .18);
+      --radius: 18px;
+      --ease: cubic-bezier(.2,.8,.2,1);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #fcfbf8;
+      font-family: "DM Sans", sans-serif;
+      overflow-x: hidden;
+    }
+    button, input, select, textarea { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .container { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+
+    .announcement {
+      min-height: 38px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 8px 20px;
+      background: var(--dark);
+      color: #eee;
+      font-size: 11px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+    .announcement strong { color: var(--gold-light); font-weight: 600; }
+    .announcement i { color: var(--gold); }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255,255,255,.93);
+      border-bottom: 1px solid rgba(220,214,204,.8);
+      backdrop-filter: blur(15px);
+    }
+    .nav {
+      height: 82px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+    }
+    .brand { line-height: 1; }
+    .brand-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Playfair Display", serif;
+      font-size: 27px;
+      letter-spacing: .13em;
+      font-weight: 700;
+    }
+    .brand-name span { color: var(--gold); }
+    .brand-sub {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
+    .desktop-nav {
+      display: flex;
+      align-items: center;
+      gap: 27px;
+      margin-left: auto;
+      color: #55514b;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .desktop-nav a { transition: color .25s; }
+    .desktop-nav a:hover { color: var(--gold-dark); }
+    .nav-actions { display: flex; align-items: center; gap: 8px; margin-left: 14px; }
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 0;
+      border-radius: 50%;
+      color: #403d38;
+      background: transparent;
+      cursor: pointer;
+      transition: .25s;
+    }
+    .icon-btn:hover { color: var(--gold-dark); background: #f1eee7; }
+    .badge {
+      position: absolute;
+      top: 1px;
+      right: 0;
+      width: 16px;
+      height: 16px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--gold);
+      color: white;
+      font-size: 9px;
+      font-weight: 700;
+    }
+    .gold-btn, .dark-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 44px;
+      padding: 0 19px;
+      border: 0;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: transform .25s, box-shadow .25s, background .25s;
+    }
+    .gold-btn { color: #fff; background: linear-gradient(135deg, #c9a864, #9c7738); box-shadow: 0 9px 22px rgba(160,120,49,.2); }
+    .gold-btn:hover, .dark-btn:hover { transform: translateY(-2px); box-shadow: 0 13px 27px rgba(90,69,32,.2); }
+    .dark-btn { color: #fff; background: var(--dark); }
+    .mobile-toggle { display: none; }
+
+    .hero {
+      position: relative;
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(20,20,18,.9) 0%, rgba(20,20,18,.66) 43%, rgba(20,20,18,.08) 100%),
+        url("https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1800&q=85") center/cover;
+    }
+    .hero:after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(194,157,87,.15), transparent 43%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; z-index: 1; width: min(1160px, calc(100% - 40px)); margin: auto; color: white; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      margin-bottom: 18px;
+      color: var(--gold-light);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+    .eyebrow:before { content: ""; width: 35px; height: 1px; background: var(--gold); }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 620px;
+      margin-bottom: 19px;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(44px, 6.2vw, 78px);
+      line-height: .98;
+      letter-spacing: -.045em;
+      font-weight: 600;
+    }
+    .hero-content p {
+      max-width: 500px;
+      margin-bottom: 30px;
+      color: rgba(255,255,255,.78);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+    .outline-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0 20px;
+      border: 1px solid rgba(255,255,255,.52);
+      border-radius: 999px;
+      color: white;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      transition: .25s;
+    }
+    .outline-btn:hover { background: white; color: var(--ink); }
+    .hero-note {
+      position: absolute;
+      right: 5%;
+      bottom: 34px;
+      z-index: 2;
+      max-width: 180px;
+      padding: 17px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 13px;
+      background: rgba(0,0,0,.25);
+      backdrop-filter: blur(12px);
+      color: #fff;
+      font-size: 11px;
+      line-height: 1.6;
+    }
+    .hero-note i { color: var(--gold-light); margin-right: 7px; }
+
+    .trust-bar {
+      border-bottom: 1px solid var(--line);
+      background: white;
+    }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      min-height: 92px;
+      padding: 16px 20px;
+      border-right: 1px solid var(--line);
+    }
+    .trust-item:last-child { border: 0; }
+    .trust-item i { color: var(--gold); font-size: 21px; }
+    .trust-item strong { display: block; margin-bottom: 4px; font-size: 12px; }
+    .trust-item span { color: var(--muted); font-size: 11px; }
+
+    .section { padding: 94px 0; }
+    .section-head { display: flex; justify-content: space-between; align-items: end; gap: 25px; margin-bottom: 35px; }
+    .section-kicker { color: var(--gold-dark); font-size: 11px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; }
+    h2 {
+      margin: 8px 0 0;
+      font-family: "Playfair Display", serif;
+      font-size: clamp(34px, 4vw, 51px);
+      line-height: 1.05;
+      font-weight: 600;
+      letter-spacing: -.03em;
+    }
+    .section-head p { max-width: 360px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    .category-strip { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 5px; margin-bottom: 28px; scrollbar-width: none; }
+    .category-strip::-webkit-scrollbar { display: none; }
+    .filter-btn {
+      flex: 0 0 auto;
+      padding: 11px 19px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: #69645d;
+      background: white;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+      transition: .25s;
+    }
+    .filter-btn:hover, .filter-btn.active { border-color: var(--gold); background: var(--gold); color: white; }
+
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .product-card {
+      position: relative;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .product-card:hover { transform: translateY(-7px); box-shadow: var(--shadow-lg); }
+    .product-image { position: relative; aspect-ratio: 1 / 1.03; overflow: hidden; background: #f1eee8; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s var(--ease); }
+    .product-card:hover .product-image img { transform: scale(1.06); }
+    .tag {
+      position: absolute;
+      top: 13px;
+      left: 13px;
+      padding: 6px 9px;
+      border-radius: 5px;
+      background: var(--dark);
+      color: white;
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+    }
+    .heart {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      width: 36px;
+      height: 36px;
+      border: 0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.9);
+      color: #736c61;
+      cursor: pointer;
+    }
+    .heart.active { color: #ad4b4b; }
+    .product-info { padding: 17px; }
+    .product-category { color: var(--gold-dark); font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .product-info h3 { margin: 7px 0 11px; font-family: "Playfair Display", serif; font-size: 21px; font-weight: 600; }
+    .price-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { font-size: 14px; font-weight: 700; }
+    .price s { margin-left: 5px; color: #aaa; font-size: 11px; font-weight: 400; }
+    .product-link { color: var(--gold-dark); font-size: 11px; font-weight: 700; }
+
+    .dark-section { background: var(--dark); color: white; }
+    .dark-section .section-kicker { color: var(--gold-light); }
+    .dark-section .section-head p { color: #aaa; }
+    .service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .service-card { padding: 32px 28px; border: 1px solid rgba(255,255,255,.13); border-radius: var(--radius); background: linear-gradient(145deg, rgba(255,255,255,.07), rgba(255,255,255,.015)); }
+    .service-card i { margin-bottom: 22px; color: var(--gold-light); font-size: 25px; }
+    .service-card h3 { margin-bottom: 10px; font-family: "Playfair Display", serif; font-size: 25px; }
+    .service-card p { margin: 0; color: #aaa; font-size: 13px; line-height: 1.7; }
+
+    .story-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: center; gap: 75px; }
+    .story-image { min-height: 440px; border-radius: 22px; background: url("https://images.unsplash.com/photo-1574258495973-f010dfbb5371?auto=format&fit=crop&w=1000&q=85") center/cover; }
+    .story-copy p { color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .stats { display: flex; flex-wrap: wrap; gap: 30px; margin: 29px 0; }
+    .stat strong { display: block; color: var(--gold-dark); font-family: "Playfair Display", serif; font-size: 32px; }
+    .stat span { color: var(--muted); font-size: 11px; }
+
+    .location { background: var(--cream); }
+    .location-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+    .location-card { padding: 35px; border-radius: var(--radius); background: white; box-shadow: var(--shadow); }
+    .location-card h3 { font-family: "Playfair Display", serif; font-size: 29px; }
+    .contact-line { display: flex; gap: 14px; align-items: start; margin: 20px 0; color: #666; font-size: 13px; line-height: 1.6; }
+    .contact-line i { width: 18px; color: var(--gold-dark); text-align: center; }
+    .map-box { min-height: 330px; display: grid; place-items: center; border-radius: var(--radius); background: linear-gradient(rgba(22,22,21,.55),rgba(22,22,21,.55)), url("https://images.unsplash.com/photo-1524666041070-9d87656c25bb?auto=format&fit=crop&w=1000&q=80") center/cover; color: white; text-align: center; }
+    .map-box i { display: block; margin-bottom: 13px; color: var(--gold-light); font-size: 34px; }
+
+    footer { padding: 55px 0 25px; background: #111214; color: white; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 35px; padding-bottom: 40px; }
+    footer .brand-name { font-size: 22px; }
+    footer .brand-sub { color: #888; }
+    footer p, footer a { color: #999; font-size: 12px; line-height: 1.8; }
+    footer h4 { margin: 0 0 18px; color: var(--gold-light); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+    .footer-links a { display: block; margin: 9px 0; transition: color .2s; }
+    .footer-links a:hover { color: white; }
+    .copyright { padding-top: 22px; border-top: 1px solid #2a2b2d; color: #777; font-size: 11px; text-align: center; }
+
+    .whatsapp-float {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 25;
+      width: 54px;
+      height: 54px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #20b866;
+      color: white;
+      font-size: 25px;
+      box-shadow: 0 10px 25px rgba(32,184,102,.3);
+      transition: transform .25s;
+    }
+    .whatsapp-float:hover { transform: scale(1.08); }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 18px; background: rgba(12,12,12,.68); backdrop-filter: blur(8px); }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: min(650px, 100%); max-height: min(850px, 94vh); overflow-y: auto; position: relative; padding: 30px; border-radius: 20px; background: white; box-shadow: var(--shadow-lg); animation: pop .25s var(--ease); }
+    @keyframes pop { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+    .modal h2 { margin-bottom: 8px; font-size: 32px; }
+    .modal-intro { color: var(--muted); font-size: 12px; }
+    .close-modal { position: absolute; top: 14px; right: 14px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #f2f0eb; cursor: pointer; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 23px; }
+    .field { display: flex; flex-direction: column; gap: 7px; }
+    .field.full { grid-column: 1/-1; }
+    .field label { color: #5e5a54; font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+    .field input, .field select, .field textarea {
+      width: 100%; padding: 12px 13px; border: 1px solid #ddd8ce; border-radius: 9px; outline: none; background: #fff; color: var(--ink); font-size: 13px;
+    }
+    .field textarea { min-height: 80px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(185,149,81,.12); }
+    .file-preview { width: 100%; height: 115px; display: grid; place-items: center; overflow: hidden; border: 1px dashed #d4c5a8; border-radius: 9px; color: #9a8b70; background: #fbf8f0; font-size: 12px; }
+    .file-preview img { width: 100%; height: 100%; object-fit: cover; }
+    .admin-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 22px; }
+    .login-box { max-width: 400px; }
+    .error { display: none; margin-top: 10px; color: #b23a3a; font-size: 12px; }
+    .admin-list { display: grid; gap: 10px; margin-top: 25px; }
+    .admin-item { display: flex; align-items: center; gap: 12px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; }
+    .admin-item img { width: 48px; height: 48px; border-radius: 7px; object-fit: cover; }
+    .admin-item-info { flex: 1; min-width: 0; }
+    .admin-item-info strong { display: block; font-size: 13px; }
+    .admin-item-info small { color: var(--muted); font-size: 11px; }
+    .mini-btn { border: 0; background: none; color: var(--gold-dark); cursor: pointer; font-size: 12px; font-weight: 700; }
+    .mini-btn.delete { color: #b34b4b; }
+
+    .mobile-menu { display: none; padding: 10px 20px 20px; border-top: 1px solid var(--line); background: white; }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a { display: block; padding: 13px 0; border-bottom: 1px solid #f1eee9; color: #555; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+
+    .empty { grid-column: 1/-1; padding: 45px; color: var(--muted); text-align: center; border: 1px dashed var(--line); border-radius: var(--radius); }
+    .toast { position: fixed; left: 50%; bottom: 25px; z-index: 150; transform: translate(-50%, 80px); opacity: 0; padding: 13px 18px; border-radius: 8px; background: var(--dark); color: white; font-size: 12px; transition: .3s; }
+    .toast.show { transform: translate(-50%, 0); opacity: 1; }
+
+    @media (max-width: 1000px) {
+      .desktop-nav { gap: 15px; }
+      .nav-actions .gold-btn { display: none; }
+      .product-grid { grid-template-columns: repeat(3,1fr); }
+      .story-grid { gap: 40px; }
+    }
+    @media (max-width: 720px) {
+      .container, .hero-content { width: min(100% - 28px, 560px); }
+      .announcement { font-size: 9px; letter-spacing: .07em; }
+      .nav { height: 70px; }
+      .brand-name { font-size: 21px; }
+      .brand-sub { font-size: 7px; letter-spacing: .17em; }
+      .desktop-nav { display: none; }
+      .mobile-toggle { display: grid; }
+      .nav-actions { margin-left: auto; }
+      .hero { min-height: 600px; background-position: 63% center; }
+      .hero-content p { font-size: 14px; }
+      .hero-note { right: 14px; bottom: 20px; }
+      .trust-grid { grid-template-columns: repeat(2,1fr); }
+      .trust-item { min-height: 78px; padding: 13px 10px; border-bottom: 1px solid var(--line); }
+      .trust-item:nth-child(2) { border-right: 0; }
+      .section { padding: 65px 0; }
+      .section-head { display: block; }
+      .section-head p { margin-top: 15px; }
+      .product-grid { grid-template-columns: repeat(2,1fr); gap: 12px; }
+      .product-info { padding: 13px; }
+      .product-info h3 { font-size: 18px; }
+      .price-row { align-items: start; flex-direction: column; gap: 8px; }
+      .service-grid, .location-grid, .story-grid { grid-template-columns: 1fr; }
+      .story-image { min-height: 300px; order: 2; }
+      .story-copy { order: 1; }
+      .location-card { padding: 25px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 18px; }
+      .footer-grid > div:first-child { grid-column: 1/-1; }
+      .modal { padding: 25px 18px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .field.full { grid-column: auto; }
+    }
+    @media (max-width: 390px) {
+      .product-grid { grid-template-columns: 1fr; }
+      .product-image { aspect-ratio: 1.3 / 1; }
+      .nav-actions { gap: 0; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement">
+    <i class="fa-solid fa-sparkles"></i>
+    <span>Festive eyewear edit — <strong>up to 35% off selected styles</strong></span>
+  </div>
+
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#home">
+        <div class="brand-name">JANTA <span>OPTICAL</span></div>
+        <small class="brand-sub">Eyewear & Watches · Songadh</small>
+      </a>
+
+      <nav class="desktop-nav">
+        <a href="#home">Home</a>
+        <a href="#collection">Collection</a>
+        <a href="#services">Services</a>
+        <a href="#story">Our Story</a>
+        <a href="#store">Visit Us</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" onclick="openSearch()" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></button>
+        <button class="icon-btn" onclick="showWishlist()" aria-label="Wishlist">
+          <i class="fa-regular fa-heart"></i><span class="badge" id="wishCount">0</span>
+        </button>
+        <a class="gold-btn" href="https://wa.me/918698965470?text=Hello%20Janta%20Optical%2C%20I%20would%20like%20to%20enquire%20about%20your%20collection." target="_blank">
+          <i class="fa-brands fa-whatsapp"></i> Enquire
+        </a>
+        <button class="icon-btn mobile-toggle" onclick="toggleMobile()" aria-label="Menu"><i id="menuIcon" class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#home" onclick="toggleMobile()">Home</a>
+      <a href="#collection" onclick="toggleMobile()">Collection</a>
+      <a href="#services" onclick="toggleMobile()">Services</a>
+      <a href="#story" onclick="toggleMobile()">Our Story</a>
+      <a href="#store" onclick="toggleMobile()">Visit Us</a>
+      <a href="#" onclick="openAdmin(); return false;">Admin Portal</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <div class="eyebrow">See the difference</div>
+        <h1>Frame your<br><em>finest moments.</em></h1>
+        <p>Curated eyewear and timeless watches, selected with an eye for detail. Discover your signature style at Songadh's trusted optical destination.</p>
+        <div class="hero-buttons">
+          <a class="gold-btn" href="#collection">Explore collection <i class="fa-solid fa-arrow-right"></i></a>
+          <a class="outline-btn" href="#store">Find our store</a>
+        </div>
+      </div>
+      <div class="hero-note"><i class="fa-solid fa-location-dot"></i> Proudly serving Songadh and Tapi since 1998.</div>
+    </section>
+
+    <section class="trust-bar">
+      <div class="container trust-grid">
+        <div class="trust-item"><i class="fa-solid fa-gem"></i><div><strong>Premium selection</strong><span>Quality you can see</span></div></div>
+        <div class="trust-item"><i class="fa-solid fa-eye"></i><div><strong>Expert eye care</strong><span>Personalised consultation</span></div></div>
+        <div class="trust-item"><i class="fa-solid fa-ruler-combined"></i><div><strong>Perfect fitting</strong><span>Comfort in every frame</span></div></div>
+        <div class="trust-item"><i class="fa-solid fa-shield-halved"></i><div><strong>Trusted locally</strong><span>25+ years of service</span></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="collection">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">The edit</div><h2>Find your perfect pair.</h2></div>
+          <p>From everyday essentials to statement silhouettes, every piece is chosen to help you look and feel your best.</p>
+        </div>
+        <div class="category-strip" id="filters"></div>
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="section dark-section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="section-kicker">The Janta experience</div><h2>More than just<br>great eyewear.</h2></div>
+          <p>Thoughtful service, expert guidance and a relaxed in-store experience — because finding the right eyewear should feel effortless.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card"><i class="fa-solid fa-eye"></i><h3>Eye examination</h3><p>Comprehensive vision consultations with careful attention to your daily needs and lifestyle.</p></article>
+          <article class="service-card"><i class="fa-solid fa-wand-magic-sparkles"></i><h3>Custom fitting</h3><p>Precise adjustments and styling advice to ensure your frames feel as good as they look.</p></article>
+          <article class="service-card"><i class="fa-solid fa-clock"></i><h3>Watch care</h3><p>Reliable battery replacement, strap changes and servicing for your favourite timepieces.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="container story-grid">
+        <div class="story-image"></div>
+        <div class="story-copy">
+          <div class="section-kicker">A local legacy</div>
+          <h2>Style with a personal touch.</h2>
+          <p>For over two decades, Janta Optical has helped families across Songadh see clearly and express themselves confidently. We combine trusted expertise with a carefully selected range of modern eyewear and watches.</p>
+          <div class="stats">
+            <div class="stat"><strong>25+</strong><span>Years of trust</span></div>
+            <div class="stat"><strong>5k+</strong><span>Happy customers</span></div>
+            <div class="stat"><strong>100%</strong><span>Personal service</span></div>
+          </div>
+          <a class="dark-btn" href="#store">Meet us in store <i class="fa-solid fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section location" id="store">
+      <div class="container location-grid">
+        <div class="location-card">
+          <div class="section-kicker">Come say hello</div>
+          <h3>Visit Janta Optical.</h3>
+          <div class="contact-line"><i class="fa-solid fa-location-dot"></i><span>Station Road, near Main Market,<br>Songadh, Tapi, Gujarat 394670</span></div>
+          <div class="contact-line"><i class="fa-solid fa-phone"></i><span><a href="tel:+918698965470">+91 86989 65470</a></span></div>
+          <div class="contact-line"><i class="fa-regular fa-clock"></i><span>Monday – Sunday · 10:00 AM – 8:30 PM</span></div>
+          <a class="gold-btn" href="https://maps.google.com/?q=Janta+Optical+Songadh+Gujarat" target="_blank"><i class="fa-solid fa-diamond-turn-right"></i> Get directions</a>
+        </div>
+        <div class="map-box">
+          <div><i class="fa-solid fa-location-dot"></i><strong>JANTA OPTICAL</strong><br><small>Station Road, Songadh</small></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div><div class="brand-name">JANTA <span>OPTICAL</span></div><small class="brand-sub">Eyewear & Watches · Songadh</small><p>Clear vision. Confident style.<br>Personal service since 1998.</p></div>
+      <div class="footer-links"><h4>Explore</h4><a href="#collection">Eyeglasses</a><a href="#collection">Sunglasses</a><a href="#collection">Watches</a></div>
+      <div class="footer-links"><h4>Helpful</h4><a href="#services">Our services</a><a href="#story">Our story</a><a href="#" onclick="openAdmin();return false;">Admin portal</a></div>
+      <div><h4>Let's connect</h4><p>Have a question or want to see something in person?</p><a class="gold-btn" href="https://wa.me/918698965470" target="_blank"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a></div>
+    </div>
+    <div class="container copyright">© 2024 Janta Optical, Songadh. All rights reserved.</div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/918698965470" target="_blank" aria-label="Chat on WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  <div class="toast" id="toast"></div>
+
+  <div class="modal-backdrop" id="searchModal" onclick="backdropClose(event,'searchModal')">
+    <div class="modal">
+      <button class="close-modal" onclick="closeModal('searchModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div class="section-kicker">Search the edit</div><h2>What are you looking for?</h2>
+      <div class="field" style="margin-top:22px"><input id="searchInput" type="search" placeholder="Try “sunglasses”, “watch” or a style name..." oninput="searchProducts()"></div>
+      <div id="searchResults" class="product-grid" style="margin-top:20px"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="wishModal" onclick="backdropClose(event,'wishModal')">
+    <div class="modal"><button class="close-modal" onclick="closeModal('wishModal')"><i class="fa-solid fa-xmark"></i></button><div class="section-kicker">Your selection</div><h2>Saved pieces.</h2><div id="wishResults" class="admin-list"></div></div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal" onclick="backdropClose(event,'adminModal')">
+    <div class="modal" id="adminContent">
+      <button class="close-modal" onclick="closeModal('adminModal')"><i class="fa-solid fa-xmark"></i></button>
+      <div class="section-kicker">Private access</div><h2>Admin portal.</h2>
+      <p class="modal-intro">Manage your catalogue and update product photos from this device.</p>
+      <div id="loginPanel" class="login-box">
+        <div class="field" style="margin-top:22px"><label>Portal password</label><input id="adminPassword" type="password" inputmode="numeric" placeholder="Enter password"></div>
+        <div class="error" id="loginError">Incorrect password. Please try again.</div>
+        <div class="admin-actions"><button class="gold-btn" onclick="loginAdmin()">Unlock portal <i class="fa-solid fa-lock-open"></i></button></div>
+      </div>
+      <div id="dashboard" style="display:none">
+        <div class="form-grid">
+          <div class="field"><label>Product name</label><input id="pName" placeholder="e.g. Siena Classic"></div>
+          <div class="field"><label>Category</label><select id="pCategory"><option>Eyeglasses</option><option>Sunglasses</option><option>Watches</option></select></div>
+          <div class="field"><label>Price (₹)</label><input id="pPrice" type="number" placeholder="2999"></div>
+          <div class="field"><label>Badge</label><input id="pTag" placeholder="New / Bestseller"></div>
+          <div class="field full"><label>Photo URL</label><input id="pUrl" type="url" placeholder="https://..."></div>
+          <div class="field full"><label>Or upload a product photo</label><input id="pFile" type="file" accept="image/*" onchange="previewPhoto(event)"><div class="file-preview" id="photoPreview">Photo preview will appear here</div></div>
+        </div>
+        <div class="admin-actions"><button class="dark-btn" onclick="saveProduct()">Add product <i class="fa-solid fa-plus"></i></button><button class="mini-btn" onclick="changePassword()">Change password</button></div>
+        <div class="admin-list" id="adminList"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const defaultProducts = [
+      {id:1,name:"Milan Tortoise",category:"Eyeglasses",price:2499,tag:"Bestseller",image:"https://images.unsplash.com/photo-1577803645773-f96470509666?auto=format&fit=crop&w=800&q=85"},
+      {id:2,name:"Aurelia Gold",category:"Eyeglasses",price:3299,tag:"New",image:"https://images.unsplash.com/photo-1508296695146-257a814070b4?auto=format&fit=crop&w=800&q=85"},
+      {id:3,name:"Monaco Black",category:"Sunglasses",price:3999,tag:"Trending",image:"https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=800&q=85"},
+      {id:4,name:"Luna Champagne",category:"Watches",price:5499,tag:"Curated",image:"https://images.unsplash.com/photo-1524805444758-089113d48a6d?auto=format&fit=crop&w=800&q=85"},
+      {id:5,name:"Cannes Crystal",category:"Eyeglasses",price:2899,tag:"New",image:"https://images.unsplash.com/photo-1582142306909-195724d33ffc?auto=format&fit=crop&w=800&q=85"},
+      {id:6,name:"Riviera Amber",category:"Sunglasses",price:3599,tag:"Bestseller",image:"https://images.unsplash.com/photo-1510172951991-856a654063f9?auto=format&fit=crop&w=800&q=85"},
+      {id:7,name:"Regent Silver",category:"Watches",price:6999,tag:"Classic",image:"https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=85"},
+      {id:8,name:"Noir Rectangle",category:"Sunglasses",price:3199,tag:"Essential",image:"https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=800&q=85"}
+    ];
+    let products = JSON.parse(localStorage.getItem("jantaProducts") || "null") || defaultProducts;
+    let wishlist = JSON.parse(localStorage.getItem("jantaWishlist") || "[]");
+    let currentFilter = "All", uploadedImage = "", adminLogged = false;
+    const money = n => "₹" + Number(n).toLocaleString("en-IN");
+
+    function renderFilters() {
+      const cats = ["All","Eyeglasses","Sunglasses","Watches"];
+      document.getElementById("filters").innerHTML = cats.map(c => `<button class="filter-btn ${c===currentFilter?'active':''}" onclick="filterProducts('${c}')">${c}</button>`).join("");
+    }
+    function renderProducts(list = null, target = "productGrid") {
+      const shown = list || products.filter(p => currentFilter === "All" || p.category === currentFilter);
+      const grid = document.getElementById(target);
+      if (!shown.length) { grid.innerHTML = '<div class="empty">No pieces found in this collection.</div>'; return; }
+      grid.innerHTML = shown.map(p => `
+        <article class="product-card">
+          <div class="product-image"><img src="${p.image}" alt="${p.name}" loading="lazy"><span class="tag">${p.tag || p.category}</span>
+          <button class="heart ${wishlist.includes(p.id)?'active':''}" onclick="toggleWish(${p.id})" aria-label="Save ${p.name}"><i class="${wishlist.includes(p.id)?'fa-solid':'fa-regular'} fa-heart"></i></button></div>
+          <div class="product-info"><div class="product-category">${p.category}</div><h3>${p.name}</h3><div class="price-row"><span class="price">${money(p.price)}</span><a class="product-link" href="https://wa.me/918698965470?text=${encodeURIComponent("Hello Janta Optical, I am interested in the " + p.name + " (" + money(p.price) + ").")}" target="_blank">Enquire <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></div>
+        </article>`).join("");
+    }
+    function filterProducts(cat) { currentFilter = cat; renderFilters(); renderProducts(); document.getElementById("collection").scrollIntoView({behavior:"smooth"}); }
+    function toggleWish(id) {
+      wishlist = wishlist.includes(id) ? wishlist.filter(x=>x!==id) : [...wishlist,id];
+      localStorage.setItem("jantaWishlist", JSON.stringify(wishlist));
+      document.getElementById("wishCount").textContent = wishlist.length; renderProducts();
+    }
+    function showWishlist() {
+      const list = products.filter(p=>wishlist.includes(p.id));
+      document.getElementById("wishResults").innerHTML = list.length ? list.map(p=>`<div class="admin-item"><img src="${p.image}" alt=""><div class="admin-item-info"><strong>${p.name}</strong><small>${p.category} · ${money(p.price)}</small></div><button class="mini-btn delete" onclick="toggleWish(${p.id});showWishlist()">Remove</button></div>`).join("") : '<div class="empty">You have not saved any pieces yet.</div>';
+      document.getElementById("wishModal").classList.add("open");
+    }
+    function openSearch() { document.getElementById("searchModal").classList.add("open"); setTimeout(()=>document.getElementById("searchInput").focus(),100); searchProducts(); }
+    function searchProducts() { const q=document.getElementById("searchInput").value.toLowerCase(); renderProducts(products.filter(p => (p.name+" "+p.category+" "+(p.tag||"")).toLowerCase().includes(q)), "searchResults"); }
+    function toggleMobile() { const m=document.getElementById("mobileMenu"); m.classList.toggle("open"); document.getElementById("menuIcon").className=m.classList.contains("open")?"fa-solid fa-xmark":"fa-solid fa-bars"; }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function backdropClose(e,id) { if(e.target.id===id) closeModal(id); }
+    function openAdmin() { document.getElementById("adminModal").classList.add("open"); }
+    function loginAdmin() {
+      const saved = localStorage.getItem("jantaAdminPassword") || "0000";
+      if(document.getElementById("adminPassword").value === saved) { adminLogged=true; document.getElementById("loginPanel").style.display="none"; document.getElementById("dashboard").style.display="block"; renderAdminList(); }
+      else document.getElementById("loginError").style.display="block";
+    }
+    function previewPhoto(e) {
+      const file=e.target.files[0]; if(!file)return;
+      const reader=new FileReader(); reader.onload=()=>{uploadedImage=reader.result; document.getElementById("photoPreview").innerHTML=`<img src="${uploadedImage}" alt="Preview">`;}; reader.readAsDataURL(file);
+    }
+    function saveProduct() {
+      const name=document.getElementById("pName").value.trim(), category=document.getElementById("pCategory").value, price=document.getElementById("pPrice").value, url=document.getElementById("pUrl").value.trim();
+      if(!name || !price || (!url && !uploadedImage)) { notify("Please add a name, price and product photo."); return; }
+      products.unshift({id:Date.now(),name,category,price:Number(price),tag:document.getElementById("pTag").value.trim()||"New",image:uploadedImage||url});
+      localStorage.setItem("jantaProducts",JSON.stringify(products)); ["pName","pPrice","pTag","pUrl"].forEach(id=>document.getElementById(id).value=""); document.getElementById("pFile").value=""; uploadedImage=""; document.getElementById("photoPreview").textContent="Photo preview will appear here"; renderFilters(); renderProducts(); renderAdminList(); notify("Product added successfully.");
+    }
+    function renderAdminList() {
+      document.getElementById("adminList").innerHTML = products.map(p=>`<div class="admin-item"><img src="${p.image}" alt=""><div class="admin-item-info"><strong>${p.name}</strong><small>${p.category} · ${money(p.price)}</small></div><button class="mini-btn delete" onclick="deleteProduct(${p.id})"><i class="fa-solid fa-trash"></i></button></div>`).join("");
+    }
+    function deleteProduct(id) { products=products.filter(p=>p.id!==id); localStorage.setItem("jantaProducts",JSON.stringify(products)); renderProducts(); renderAdminList(); notify("Product removed."); }
+    function changePassword() {
+      const oldPass=prompt("Enter current password:"), current=localStorage.getItem("jantaAdminPassword")||"0000";
+      if(oldPass!==current){notify("Current password is incorrect.");return;}
+      const next=prompt("Enter your new password:"); if(next && next.trim()){localStorage.setItem("jantaAdminPassword",next.trim());notify("Password updated.");}
+    }
+    function notify(msg) { const t=document.getElementById("toast"); t.textContent=msg; t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2600); }
+    document.addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".modal-backdrop.open").forEach(m=>m.classList.remove("open"));});
+    renderFilters(); renderProducts(); document.getElementById("wishCount").textContent=wishlist.length;
+  </script>
+</body>
+</html>
